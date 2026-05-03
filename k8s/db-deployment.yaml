@@ -1,11 +1,3 @@
-# ============================================================
-# MariaDB — PersistentVolumeClaim, Deployment, and Service
-# INET 4031 Lab 13
-# ============================================================
-# Fill in each blank marked with # FILL IN
-# Refer to the wiki (Part 4a) for the expected value hints
-# ============================================================
-
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -16,7 +8,7 @@ spec:
     - ReadWriteOnce
   resources:
     requests:
-      storage: ___          # FILL IN: 1Gi
+      storage: 1Gi
 
 ---
 
@@ -26,32 +18,32 @@ metadata:
   name: db
   namespace: ticket-app
 spec:
-  replicas: ___             # FILL IN: 1
+  replicas: 1
   selector:
     matchLabels:
-      app: ___              # FILL IN: db
+      app: db
   template:
     metadata:
       labels:
-        app: ___            # FILL IN: db  (must match matchLabels above)
+        app: db
     spec:
       containers:
         - name: db
           image: mariadb:11
           ports:
-            - containerPort: ___ # FILL IN: 3306
+            - containerPort: 3306
           envFrom:
             - secretRef:
-                name: ___   # FILL IN: db-credentials
+                name: db-credentials
           volumeMounts:
             - name: db-storage
-              mountPath: ___ # FILL IN: /var/lib/mysql
+              mountPath: /var/lib/mysql
             - name: db-init
               mountPath: /docker-entrypoint-initdb.d
       volumes:
         - name: db-storage
           persistentVolumeClaim:
-            claimName: ___  # FILL IN: db-pvc
+            claimName: db-pvc
         - name: db-init
           configMap:
             name: db-init
@@ -65,7 +57,7 @@ metadata:
   namespace: ticket-app
 spec:
   selector:
-    app: ___                # FILL IN: db
+    app: db
   ports:
-    - port: ___             # FILL IN: 3306
-      targetPort: ___       # FILL IN: 3306
+    - port: 3306
+      targetPort: 3306

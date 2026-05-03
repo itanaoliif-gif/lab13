@@ -1,51 +1,29 @@
 #!/bin/bash
 
-# ============================================================
-# Lab 13 — Create Kubernetes Secret
-# INET 4031 — Systems Administration
-# ============================================================
-# 1. Open this file in VSCode
-# 2. Replace YOUR_ROOT_PASSWORD and YOUR_PASSWORD with the
-#    same values you used in your Lab 12 .env file
-# 3. Save the file
-# 4. Run: bash create-secret.sh
-#
-# This file is safe to commit as long as you leave the
-# placeholder values in place. Only change them locally.
-# ============================================================
-
-MARIADB_ROOT_PASSWORD="YOUR_ROOT_PASSWORD"
+MARIADB_ROOT_PASSWORD="rootpassword"
 MARIADB_DATABASE="ticketdb"
 MARIADB_USER="flaskuser"
-MARIADB_PASSWORD="YOUR_PASSWORD"
+MARIADB_PASSWORD="flaskpassword"
 
-# These mirror the values above for the Flask app
 DB_HOST="db"
 DB_NAME="ticketdb"
 DB_USER="flaskuser"
-DB_PASSWORD="YOUR_PASSWORD"
-
-# ============================================================
-# Do not edit below this line
-# ============================================================
+DB_PASSWORD="flaskpassword"
 
 NAMESPACE="ticket-app"
 
-# Check that the user has filled in their values
 if [[ "$MARIADB_ROOT_PASSWORD" == "YOUR_ROOT_PASSWORD" || "$MARIADB_PASSWORD" == "YOUR_PASSWORD" ]]; then
   echo "[ERROR] You have not replaced the placeholder passwords."
   echo "        Open create-secret.sh in VSCode and update the values at the top."
   exit 1
 fi
 
-# Check that the namespace exists
 if ! kubectl get namespace "$NAMESPACE" &>/dev/null; then
   echo "[ERROR] Namespace '$NAMESPACE' does not exist."
   echo "        Run: kubectl create namespace $NAMESPACE"
   exit 1
 fi
 
-# Check if the secret already exists and delete it first
 if kubectl get secret db-credentials -n "$NAMESPACE" &>/dev/null; then
   echo "[INFO] Secret 'db-credentials' already exists. Deleting and recreating..."
   kubectl delete secret db-credentials -n "$NAMESPACE"
